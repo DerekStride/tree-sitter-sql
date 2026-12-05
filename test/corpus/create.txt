@@ -2292,6 +2292,118 @@ CREATE TRIGGER update_at_user AFTER UPDATE OF name ON public."user" EXECUTE FUNC
         (identifier)))))
 
 ================================================================================
+Create a trigger with a BEGIN END body
+================================================================================
+
+CREATE TRIGGER IF NOT EXISTS mytrigger
+AFTER UPDATE ON accounts
+FOR EACH ROW
+BEGIN
+  UPDATE mytable SET mytime = CURRENT_TIMESTAMP WHERE id = OLD.id;
+  DELETE FROM log WHERE id = OLD.id;
+END;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_trigger
+      (keyword_create)
+      (keyword_trigger)
+      (keyword_if)
+      (keyword_not)
+      (keyword_exists)
+      (object_reference
+        (identifier))
+      (keyword_after)
+      (keyword_update)
+      (keyword_on)
+      (object_reference
+        (identifier))
+      (keyword_for)
+      (keyword_each)
+      (keyword_row)
+      (block
+        (keyword_begin)
+        (statement
+          (update
+            (keyword_update)
+            (relation
+              (object_reference
+                (identifier)))
+            (keyword_set)
+            (assignment
+              (field
+                (identifier))
+              (field
+                (identifier)))
+            (where
+              (keyword_where)
+              (binary_expression
+                (field
+                  (identifier))
+                (field
+                  (object_reference
+                    (identifier))
+                  (identifier))))))
+        (statement
+          (delete
+            (keyword_delete))
+          (from
+            (keyword_from)
+            (object_reference
+              (identifier))
+            (where
+              (keyword_where)
+              (binary_expression
+                (field
+                  (identifier))
+                (field
+                  (object_reference
+                    (identifier))
+                  (identifier))))))
+        (keyword_end)))))
+
+================================================================================
+Create a trigger with a single statement body
+================================================================================
+
+CREATE TRIGGER log_insert AFTER INSERT ON accounts FOR EACH ROW INSERT INTO log (id) VALUES (NEW.id);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_trigger
+      (keyword_create)
+      (keyword_trigger)
+      (object_reference
+        (identifier))
+      (keyword_after)
+      (keyword_insert)
+      (keyword_on)
+      (object_reference
+        (identifier))
+      (keyword_for)
+      (keyword_each)
+      (keyword_row)
+      (statement
+        (insert
+          (keyword_insert)
+          (keyword_into)
+          (object_reference
+            (identifier))
+          (list
+            (column
+              (identifier)))
+          (keyword_values)
+          (list
+            (field
+              (object_reference
+                (identifier))
+              (identifier))))))))
+
+================================================================================
 Create table column REFERENCES constraint
 ================================================================================
 
