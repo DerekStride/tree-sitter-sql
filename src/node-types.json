@@ -3759,6 +3759,16 @@
           }
         ]
       },
+      "increment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "literal",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -3767,6 +3777,16 @@
             "type": "identifier",
             "named": true
           },
+          {
+            "type": "literal",
+            "named": true
+          }
+        ]
+      },
+      "seed": {
+        "multiple": true,
+        "required": false,
+        "types": [
           {
             "type": "literal",
             "named": true
@@ -4093,6 +4113,10 @@
           "named": true
         },
         {
+          "type": "keyword_identity",
+          "named": true
+        },
+        {
           "type": "keyword_key",
           "named": true
         },
@@ -4380,7 +4404,7 @@
     "named": true,
     "fields": {
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -16327,6 +16351,10 @@
   },
   {
     "type": "keyword_high_priority",
+    "named": true
+  },
+  {
+    "type": "keyword_identity",
     "named": true
   },
   {

@@ -478,6 +478,10 @@
         }
       ]
     },
+    "keyword_identity": {
+      "type": "PATTERN",
+      "value": "[iI][dD][eE][nN][tT][iI][tT][yY]"
+    },
     "keyword_generated": {
       "type": "PATTERN",
       "value": "[gG][eE][nN][eE][rR][aA][tT][eE][dD]"
@@ -5335,6 +5339,18 @@
           ]
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": ")"
         }
@@ -5614,6 +5630,61 @@
               {
                 "type": "SYMBOL",
                 "name": "keyword_auto_increment"
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "keyword_identity"
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SEQ",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "("
+                          },
+                          {
+                            "type": "SEQ",
+                            "members": [
+                              {
+                                "type": "FIELD",
+                                "name": "seed",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "literal"
+                                }
+                              },
+                              {
+                                "type": "STRING",
+                                "value": ","
+                              },
+                              {
+                                "type": "FIELD",
+                                "name": "increment",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "literal"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "STRING",
+                            "value": ")"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
@@ -5955,6 +6026,10 @@
                   "name": "_check_constraint"
                 }
               ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_key_constraint"
             }
           ]
         }
@@ -24240,6 +24315,9 @@
     ],
     [
       "values"
+    ],
+    [
+      "constraints"
     ]
   ],
   "precedences": [
