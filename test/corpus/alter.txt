@@ -210,6 +210,55 @@ ALTER TABLE my_table
           size: (literal))))))
 
 ================================================================================
+Alter table and alter column changing type with a using expression
+================================================================================
+
+ALTER TABLE my_table
+  ALTER COLUMN val3 TYPE INTEGER USING val3::integer,
+  ALTER COLUMN val4 SET DATA TYPE my_enum USING (val4::text::my_enum);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (alter_table
+      (keyword_alter)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (alter_column
+        (keyword_alter)
+        (keyword_column)
+        name: (identifier)
+        (keyword_type)
+        type: (int
+          (keyword_int))
+        (keyword_using)
+        using: (cast
+          (field
+            name: (identifier))
+          (int
+            (keyword_int))))
+      (alter_column
+        (keyword_alter)
+        (keyword_column)
+        name: (identifier)
+        (keyword_set)
+        (keyword_data)
+        (keyword_type)
+        custom_type: (object_reference
+          name: (identifier))
+        (keyword_using)
+        using: (parenthesized_expression
+          (cast
+            (cast
+              (field
+                name: (identifier))
+              (keyword_text))
+            custom_type: (object_reference
+              name: (identifier))))))))
+
+================================================================================
 Alter table and modify column changing type and position
 ================================================================================
 
