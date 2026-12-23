@@ -74,31 +74,31 @@ $a$
 --------------------------------------------------------------------------------
 
 (program
-  (ERROR
-    (keyword_create)
-    (keyword_or)
-    (keyword_replace)
-    (keyword_function)
-    (object_reference
-      (identifier)
-      (identifier))
-    (function_arguments)
-    (keyword_returns)
-    (keyword_trigger)
-    (function_language
-      (keyword_language)
-      (identifier))
-    (keyword_as)
-    (ERROR
-      (dollar_quote)
-      (keyword_begin)
-      (keyword_return)
-      (ERROR
-        (dollar_quote))
-      (field
+  (statement
+    (create_function
+      (keyword_create)
+      (keyword_or)
+      (keyword_replace)
+      (keyword_function)
+      (object_reference
+        (identifier)
         (identifier))
-      (keyword_end))
-    (dollar_quote)))
+      (function_arguments)
+      (keyword_returns)
+      (keyword_trigger)
+      (function_language
+        (keyword_language)
+        (identifier))
+      (function_body
+        (keyword_as)
+        (dollar_quote)
+        (keyword_begin)
+        (keyword_return)
+        (parameter)
+        (ERROR
+          (UNEXPECTED 't'))
+        (keyword_end)
+        (dollar_quote)))))
 
 ================================================================================
 Function body with a unbalanced $$
@@ -178,10 +178,7 @@ $a$;
         (dollar_quote)
         (keyword_begin)
         (keyword_return)
-        (ERROR
-          (UNEXPECTED 'b'))
-        (field
-          (identifier))
+        (parameter)
         (ERROR
           (UNEXPECTED 't')
           (UNEXPECTED ';'))
