@@ -458,20 +458,20 @@ export default {
     $.keyword_sequence,
     optional($._if_not_exists),
     $.object_reference,
-    repeat(
-      choice(
-        seq($.keyword_as, $._type),
-        seq($.keyword_increment, optional($.keyword_by), field("increment", alias($._integer, $.literal))),
-        seq($.keyword_minvalue, choice($.literal, seq($.keyword_no, $.keyword_minvalue))),
-        seq($.keyword_no, $.keyword_minvalue),
-        seq($.keyword_maxvalue, choice($.literal, seq($.keyword_no, $.keyword_maxvalue))),
-        seq($.keyword_no, $.keyword_maxvalue),
-        seq($.keyword_start, optional($.keyword_with), field("start", alias($._integer, $.literal))),
-        seq($.keyword_cache, field("cache", alias($._integer, $.literal))),
-        seq(optional($.keyword_no), $.keyword_cycle),
-        seq($.keyword_owned, $.keyword_by, choice($.keyword_none, $.object_reference)),
-      )
-    ),
+    repeat($._sequence_option),
+  ),
+
+  _sequence_option: $ => choice(
+    seq($.keyword_as, $._type),
+    seq($.keyword_increment, optional($.keyword_by), field("increment", alias($._integer, $.literal))),
+    seq($.keyword_minvalue, choice($.literal, seq($.keyword_no, $.keyword_minvalue))),
+    seq($.keyword_no, $.keyword_minvalue),
+    seq($.keyword_maxvalue, choice($.literal, seq($.keyword_no, $.keyword_maxvalue))),
+    seq($.keyword_no, $.keyword_maxvalue),
+    seq($.keyword_start, optional($.keyword_with), field("start", alias($._integer, $.literal))),
+    seq($.keyword_cache, field("cache", alias($._integer, $.literal))),
+    seq(optional($.keyword_no), $.keyword_cycle),
+    seq($.keyword_owned, $.keyword_by, choice($.keyword_none, $.object_reference)),
   ),
 
   create_extension: $ => prec.left(seq(
