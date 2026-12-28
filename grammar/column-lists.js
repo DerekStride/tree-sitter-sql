@@ -6,6 +6,7 @@ export default {
 
   _column: $ => choice(
     $.identifier,
+    alias($.keyword_key, $.identifier),
     alias($._literal_string, $.literal),
   ),
 

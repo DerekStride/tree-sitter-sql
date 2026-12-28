@@ -26,6 +26,7 @@ export default grammar({
     [$.object_reference, $._qualified_field],
     [$.field, $._qualified_field],
     [$._column, $._qualified_field],
+    [$._column, $._key_constraint],
     [$.object_reference],
     [$.object_reference, $.function_argument],
     [$.between_expression, $.binary_expression],

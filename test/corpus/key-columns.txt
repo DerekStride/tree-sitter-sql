@@ -1,0 +1,123 @@
+================================================================================
+Create table with an unquoted key column after another column
+================================================================================
+
+CREATE TABLE public.test (
+  id bigint NOT NULL,
+  key char(255) NOT NULL
+);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        schema: (identifier)
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          type: (bigint
+            (keyword_bigint))
+          (keyword_not)
+          (keyword_null))
+        (column_definition
+          name: (identifier)
+          type: (char
+            (keyword_char)
+            size: (literal))
+          (keyword_not)
+          (keyword_null))))))
+
+================================================================================
+Create table with key as the first column
+================================================================================
+
+CREATE TABLE test (KEY bigint NOT NULL);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          type: (bigint
+            (keyword_bigint))
+          (keyword_not)
+          (keyword_null))))))
+
+================================================================================
+Create table with quoted key column
+================================================================================
+
+CREATE TABLE test (
+  id bigint,
+  "key" char(255)
+);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          type: (bigint
+            (keyword_bigint)))
+        (column_definition
+          name: (literal)
+          type: (char
+            (keyword_char)
+            size: (literal)))))))
+
+
+================================================================================
+Create table with a key column and a named key constraint
+================================================================================
+
+CREATE TABLE test (
+  id BIGINT,
+  key CHAR(255),
+  KEY idx_id (id)
+);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          type: (bigint
+            (keyword_bigint)))
+        (column_definition
+          name: (identifier)
+          type: (char
+            (keyword_char)
+            size: (literal)))
+        (constraints
+          (constraint
+            (keyword_key)
+            name: (identifier)
+            (ordered_columns
+              (column
+                name: (identifier)))))))))
