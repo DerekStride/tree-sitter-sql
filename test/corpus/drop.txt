@@ -436,3 +436,122 @@ DROP INDEX IF EXISTS app.idx CASCADE;
       schema: (identifier)
       name: (identifier)
       (keyword_cascade))))
+
+================================================================================
+Drop trigger on table
+================================================================================
+
+DROP TRIGGER touch ON ships;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (object_reference
+        name: (identifier))
+      (keyword_on)
+      (object_reference
+        name: (identifier)))))
+
+================================================================================
+Drop trigger if exists on table
+================================================================================
+
+DROP TRIGGER IF EXISTS touch ON ships;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (keyword_if)
+      (keyword_exists)
+      (object_reference
+        name: (identifier))
+      (keyword_on)
+      (object_reference
+        name: (identifier)))))
+
+================================================================================
+Drop trigger on schema-qualified table with cascade
+================================================================================
+
+DROP TRIGGER IF EXISTS touch ON public.ships CASCADE;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (keyword_if)
+      (keyword_exists)
+      (object_reference
+        name: (identifier))
+      (keyword_on)
+      (object_reference
+        schema: (identifier)
+        name: (identifier))
+      (keyword_cascade))))
+
+================================================================================
+Drop quoted trigger on quoted schema-qualified table with restrict
+================================================================================
+
+DROP TRIGGER "touch" ON "public"."ships" RESTRICT;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (object_reference
+        name: (identifier))
+      (keyword_on)
+      (object_reference
+        schema: (identifier)
+        name: (identifier))
+      (keyword_restrict))))
+
+================================================================================
+Drop trigger without table
+================================================================================
+
+DROP TRIGGER my_trigger;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (object_reference
+        name: (identifier)))))
+
+================================================================================
+Drop schema-qualified trigger if exists
+================================================================================
+
+DROP TRIGGER IF EXISTS my_schema.my_trigger;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (drop_trigger
+      (keyword_drop)
+      (keyword_trigger)
+      (keyword_if)
+      (keyword_exists)
+      (object_reference
+        schema: (identifier)
+        name: (identifier)))))
