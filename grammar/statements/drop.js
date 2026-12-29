@@ -16,6 +16,7 @@ export default {
       $.drop_extension,
       $.drop_function,
       $.drop_procedure,
+      $.drop_trigger,
     ),
   ),
 
@@ -125,6 +126,20 @@ export default {
     $.keyword_procedure,
     optional($._if_exists),
     $.object_reference,
+    optional($._drop_behavior),
+  ),
+
+  drop_trigger: $ => seq(
+    $.keyword_drop,
+    $.keyword_trigger,
+    optional($._if_exists),
+    $.object_reference,
+    optional(
+      seq(
+        $.keyword_on,
+        $.object_reference,
+      ),
+    ),
     optional($._drop_behavior),
   ),
 
