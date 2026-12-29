@@ -112,6 +112,12 @@ export default {
         ),
         $.keyword_type,
         field('type', $._type),
+        optional(
+          seq(
+            $.keyword_using,
+            field('using', $._expression),
+          ),
+        ),
       ),
       seq(
         $.keyword_set,
