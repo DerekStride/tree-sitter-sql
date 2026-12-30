@@ -57,7 +57,9 @@ export default {
     ),
   ),
 
-  _select_statement: $ => optional_parenthesis($._select_body),
+  _select_statement: $ => optional_parenthesis(
+    choice($._select_body, $.values),
+  ),
 
   _select_body: $ => seq(
       $.select,
@@ -67,7 +69,12 @@ export default {
           $.select_expression,
         ),
       ),
-      optional($.from),
+      optional(
+        choice(
+          $.from,
+          $.where,
+        ),
+      ),
   ),
 
   select: $ => seq(
