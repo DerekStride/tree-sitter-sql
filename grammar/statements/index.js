@@ -16,12 +16,12 @@ import select_rules from "./select.js";
 import set_rules from "./set.js";
 import refresh_rules from "./refresh.js";
 import privilege_rules from "./privileges.js";
+import do_rules from "./do.js";
 
 export default {
 
   block: $ => seq(
     $.keyword_begin,
-    optional(';'),
     repeat(
       seq(
         $.statement,
@@ -38,6 +38,7 @@ export default {
       optional($.keyword_verbose),
     )),
     choice(
+      $.do_statement,
       $._ddl_statement,
       $._dml_write,
       optional_parenthesis($._dml_read),
@@ -98,6 +99,7 @@ export default {
   ...refresh_rules,
   ...comment_rules,
   ...privilege_rules,
+  ...do_rules,
 
   _dml_write: $ => seq(
     seq(

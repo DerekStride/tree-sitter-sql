@@ -121,3 +121,52 @@ ROLLBACK TRANSACTION;
             (keyword_null)))))
     (keyword_rollback)
     (keyword_transaction)))
+
+================================================================================
+Transaction with DO dollar-quoted block
+================================================================================
+
+BEGIN;
+
+CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY
+);
+
+DO $$
+BEGIN
+    SELECT 1;
+END $$;
+
+COMMIT;
+
+--------------------------------------------------------------------------------
+
+(program
+  (transaction
+    (keyword_begin)
+    (statement
+      (create_table
+        (keyword_create)
+        (keyword_table)
+        (object_reference
+          (identifier))
+        (column_definitions
+          (column_definition
+            (identifier)
+            (keyword_bigserial)
+            (keyword_primary)
+            (keyword_key)))))
+    (statement
+      (do_statement
+        (keyword_do)
+        (dollar_quote)
+        (keyword_begin)
+        (statement
+          (select
+            (keyword_select)
+            (select_expression
+              (term
+                (literal)))))
+        (keyword_end)
+        (dollar_quote)))
+    (keyword_commit)))
