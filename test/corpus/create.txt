@@ -3361,3 +3361,76 @@ CREATE TABLE dbo.assembly (
             (ordered_columns
               (column
                 (identifier)))))))))
+
+================================================================================
+Create table with PostgreSQL EXCLUDE constraint
+================================================================================
+
+CREATE TABLE b (
+  r tsrange,
+  EXCLUDE USING gist (r WITH &&)
+);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          custom_type: (object_reference
+            name: (identifier)))
+        (constraints
+          (constraint
+            (keyword_exclude)
+            (keyword_using)
+            (keyword_gist)
+            column: (identifier)
+            (keyword_with)
+            operator: (op_other)))))))
+
+================================================================================
+Create table with named PostgreSQL EXCLUDE constraint
+================================================================================
+
+CREATE TABLE booking (
+  room int,
+  during tsrange,
+  CONSTRAINT booking_no_overlap EXCLUDE USING gist (room WITH =, during WITH &&)
+);
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (create_table
+      (keyword_create)
+      (keyword_table)
+      (object_reference
+        name: (identifier))
+      (column_definitions
+        (column_definition
+          name: (identifier)
+          type: (int
+            (keyword_int)))
+        (column_definition
+          name: (identifier)
+          custom_type: (object_reference
+            name: (identifier)))
+        (constraints
+          (constraint
+            (keyword_constraint)
+            name: (identifier)
+            (keyword_exclude)
+            (keyword_using)
+            (keyword_gist)
+            column: (identifier)
+            (keyword_with)
+            column: (identifier)
+            (keyword_with)
+            operator: (op_other)))))))

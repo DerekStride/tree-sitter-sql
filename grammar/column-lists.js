@@ -132,7 +132,8 @@ export default {
     $._constraint_literal,
     $._key_constraint,
     $._primary_key_constraint,
-    $._check_constraint
+    $._check_constraint,
+    $._exclude_constraint
   ),
 
   _constraint_literal: $ => seq(
@@ -147,7 +148,55 @@ export default {
         $._check_constraint
       ),
       $._key_constraint,
+      $._exclude_constraint,
     )
+  ),
+
+  _exclude_constraint: $ => seq(
+    $.keyword_exclude,
+    optional(seq(
+      $.keyword_using,
+      choice(
+        $.keyword_btree,
+        $.keyword_hash,
+        $.keyword_gist,
+        $.keyword_spgist,
+        $.keyword_gin,
+        $.keyword_brin,
+        $.identifier,
+      ),
+    )),
+    wrapped_in_parenthesis(comma_list($._exclude_element_with_operator, true)),
+    optional($.where),
+  ),
+
+  _exclude_element_with_operator: $ => seq(
+    $._exclude_element,
+    $.keyword_with,
+    field('operator', choice(
+      $.op_other,
+      '=',
+      '<',
+      '<=',
+      '!=',
+      '>=',
+      '>',
+      '<>',
+    )),
+  ),
+
+  _exclude_element: $ => seq(
+    choice(
+      field('column', $._column),
+      field('expression', wrapped_in_parenthesis($._expression)),
+    ),
+    optional(seq($.keyword_collate, $.identifier)),
+    optional($._operator_class),
+    optional($.direction),
+    optional(seq(
+      $.keyword_nulls,
+      choice($.keyword_first, $.keyword_last),
+    )),
   ),
 
   _primary_key_constraint: $ => seq(
