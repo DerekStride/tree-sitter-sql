@@ -4,7 +4,7 @@ This charter describes the standing tracks available for agent-assisted pull req
 
 ## Standing tracks
 
-- [SQL compatibility](sql-compatibility.md): narrow grammar fixes for syntax already supported by a SQL dialect or standard, with corresponding corpus cases.
+- [SQL compatibility](sql-compatibility.md)
 
 ## Review principles
 
