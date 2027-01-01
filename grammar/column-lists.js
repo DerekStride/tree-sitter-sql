@@ -81,6 +81,13 @@ export default {
       $.keyword_as,
       $._expression,
     ),
+    seq(
+      $.keyword_generated,
+      choice($.keyword_always, seq($.keyword_by, $.keyword_default)),
+      $.keyword_as,
+      $.keyword_identity,
+      optional(wrapped_in_parenthesis(repeat1($._sequence_option))),
+    ),
     choice(
       $.keyword_stored,
       $.keyword_virtual,
