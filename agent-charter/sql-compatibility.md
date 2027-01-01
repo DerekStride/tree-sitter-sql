@@ -1,5 +1,5 @@
 +++
-ceiling = "advisory"
+ceiling = "approve"
 
 [paths]
 allow = ["grammar.js", "grammar/*.js", "grammar/statements/*.js", "test/corpus/*.txt", "queries/highlights.scm"]
