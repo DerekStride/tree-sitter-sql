@@ -526,10 +526,18 @@ export default {
         seq($.keyword_when, wrapped_in_parenthesis($._expression)),
       ),
     ),
-    $.keyword_execute,
-    choice($.keyword_function, $.keyword_procedure),
-    $.object_reference,
-    paren_list(field('parameter', $.term)),
+    choice(
+      seq(
+        $.keyword_execute,
+        choice($.keyword_function, $.keyword_procedure),
+        $.object_reference,
+        paren_list(field('parameter', $.term)),
+      ),
+      // sqlite/mysql
+      $.block,
+      // mysql
+      $.statement,
+    ),
   ),
 
   _create_trigger_event: $ => choice(
