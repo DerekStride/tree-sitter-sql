@@ -128,31 +128,22 @@ bool tree_sitter_sql_external_scanner_scan(void *payload, TSLexer *lexer, const 
       return false;
     }
 
-    char* end_tag = NULL;
-    while (true) {
-      if (lexer->eof(lexer)) {
-        free(start_tag);
-        free(end_tag);
-        return false;
-      }
-
-      end_tag = scan_dollar_string_tag(lexer);
-      if (end_tag == NULL) {
-        lexer->advance(lexer, false);
-        continue;
-      }
-
-      if (strcmp(end_tag, start_tag) == 0) {
-        free(start_tag);
-        free(end_tag);
-        lexer->mark_end(lexer);
-        lexer->result_symbol = DOLLAR_QUOTED_STRING;
-        return true;
-      }
-
-      free(end_tag);
-      end_tag = NULL;
+    // A tag has '$' only at its ends, so after a mismatch the match can only
+    // restart at the current character, and only if that is a '$'.
+    size_t length = strlen(start_tag);
+    size_t matched = 0;
+    while (matched < length && !lexer->eof(lexer)) {
+      char c = lexer->lookahead;
+      matched = c == start_tag[matched] ? matched + 1 : c == '$';
+      lexer->advance(lexer, false);
     }
+    free(start_tag);
+    if (matched < length) {
+      return false;
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = DOLLAR_QUOTED_STRING;
+    return true;
   }
 
   return false;

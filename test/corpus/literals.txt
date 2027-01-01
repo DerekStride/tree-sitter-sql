@@ -282,3 +282,26 @@ SELECT äöüÄÖÜøæØÆ
         (term
           (field
             (identifier)))))))
+
+================================================================================
+Dollar-quoted strings with a dollar sign right before the closing tag
+================================================================================
+
+SELECT $t$cash$$t$;
+SELECT $tag$balance $1$tag$;
+
+--------------------------------------------------------------------------------
+
+(program
+  (statement
+    (select
+      (keyword_select)
+      (select_expression
+        (term
+          (literal)))))
+  (statement
+    (select
+      (keyword_select)
+      (select_expression
+        (term
+          (literal))))))
