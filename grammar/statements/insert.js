@@ -90,11 +90,11 @@ export default {
   _insert_values: $ => seq(
     optional(alias($._column_list, $.list)),
     choice(
-      seq(
+      prec(2, seq(
         $.keyword_values,
         comma_list($.list, true),
-      ),
-      $._dml_read,
+      )),
+      prec(1, $._dml_read),
     ),
   ),
 
