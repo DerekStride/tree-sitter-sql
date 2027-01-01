@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [Unreleased]
+
+### Bug Fixes
+
+* **parser:** parse `BEGIN;` as a transaction when a `DO $$ ... END $$;` block appears before `COMMIT`/`ROLLBACK` ([DerekStride/tree-sitter-sql#383](https://github.com/DerekStride/tree-sitter-sql/issues/383))
+
 ## [0.3.13](https://github.com/DerekStride/tree-sitter-sql/compare/v0.3.12...v0.3.13) (2026-11-10)
 
 
